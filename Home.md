@@ -15,26 +15,28 @@ We have used this tiny server for integrating iText, NemID among other java proj
 
 The following code illustrates how easy it is to use:
 
-`import IceBreakRestServer.*; // Drop this jar-file into you project`
-`import java.io.IOException;`
+```
+import IceBreakRestServer.*; // Drop this jar-file into you project
+import java.io.IOException;
 
-`public class Simple {`
+public class Simple {
 
-  `public static void main(String[] args) {`
+  public static void main(String[] args) {
 
-    `IceBreakRestServer rest;   // Declare the HTTP server class`
+    IceBreakRestServer rest;   // Declare the HTTP server class
 
-    `try { `
-      `rest  = new IceBreakRestServer();  // Instantiate it once`
+    try { 
+      rest  = new IceBreakRestServer();  // Instantiate it once
 
-      `while (true) {`
-        `rest.getHttpRequest();                  // wait for any HTTP request `
-        `String name = rest.getQuery("name", "N/A");`
-        `rest.write("Hello world - the 'name' parameter is: " + name );`
-      `}`
-    `}`
-    `catch (IOException ex) {`
-      `System.out.println(ex.getMessage());`
-    `}`
-  `}`
-`}`
+      while (true) {
+        rest.getHttpRequest();                  // wait for any HTTP request 
+        String name = rest.getQuery("name", "N/A");
+        rest.write("Hello world - the 'name' parameter is: " + name );
+      }
+    }
+    catch (IOException ex) {
+      System.out.println(ex.getMessage());
+    }
+  }
+}
+```
